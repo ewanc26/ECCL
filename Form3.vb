@@ -50,8 +50,6 @@ Public Class Form3
     End Sub
 
     Private Sub PopulateComponentList()
-        ' Build component labels dynamically inside pnlComponents.
-        ' Header row
         Dim lblHeader = New Label() With {
             .Text = "Component list",
             .Font = New Font("Segoe UI", 9F, FontStyle.Bold),
@@ -62,14 +60,12 @@ Public Class Form3
 
         Dim y As Integer = 28
         For Each comp In _components
-            ' Left: "Name – Option"
             Dim lblName = New Label() With {
                 .Text = $"{comp.Name}  –  {comp.Opt}",
                 .Location = New Point(5, y),
                 .Width = 280,
                 .Font = New Font("Segoe UI", 9F)
             }
-            ' Right: price
             Dim lblPrice = New Label() With {
                 .Text = $"£{comp.Price}",
                 .Location = New Point(295, y),
@@ -82,7 +78,6 @@ Public Class Form3
             y += 25
         Next
 
-        ' Footer note
         y += 5
         Dim lblNote = New Label() With {
             .Text = "All components are x1",
