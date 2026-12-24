@@ -7,25 +7,19 @@ Public Class Form2
     Private ReadOnly _username As String
 
     ' ── Prices (£) ────────────────────────────────────────────────────────────
-    ' Motherboard
     Private Const PriceMoboAMD As Integer = 150
     Private Const PriceMoboIntel As Integer = 90
-    ' PSU
     Private Const PricePSU400 As Integer = 25
     Private Const PricePSU600 As Integer = 30
     Private Const PricePSU800 As Integer = 45
-    ' HDD
     Private Const PriceHDD1TB As Integer = 55
     Private Const PriceHDD2TB As Integer = 100
     Private Const PriceHDD4TB As Integer = 170
-    ' SSD
     Private Const PriceSSD256 As Integer = 55
     Private Const PriceSSD512 As Integer = 90
-    ' Case
     Private Const PriceCaseDesktop As Integer = 80
     Private Const PriceCaseTower As Integer = 150
     Private Const PriceCaseGaming As Integer = 200
-    ' RAM
     Private Const PriceRAM4GB As Integer = 30
     Private Const PriceRAM8GB As Integer = 60
     Private Const PriceRAM16GB As Integer = 100
@@ -39,8 +33,6 @@ Public Class Form2
         UpdateAllPrices()
         UpdateImages()
     End Sub
-
-    ' ── Subtotal ───────────────────────────────────────────────────────────────
 
     Private Function GetMoboPrice() As Integer
         If rbMoboAMD.Checked Then Return PriceMoboAMD
@@ -92,14 +84,12 @@ Public Class Form2
     End Sub
 
     Private Sub UpdateImages()
-        ' Motherboard
         If rbMoboAMD.Checked Then
             picMobo.Image = My.Resources.AMD
         Else
             picMobo.Image = My.Resources.intel
         End If
 
-        ' PSU
         If rbPSU400.Checked Then
             picPSU.Image = My.Resources.PSU400
         ElseIf rbPSU600.Checked Then
@@ -108,7 +98,6 @@ Public Class Form2
             picPSU.Image = My.Resources.PSU850
         End If
 
-        ' HDD
         If rbHDD1TB.Checked Then
             picHDD.Image = My.Resources._1TB_HDD
         ElseIf rbHDD2TB.Checked Then
@@ -117,14 +106,12 @@ Public Class Form2
             picHDD.Image = My.Resources._4TB_HDD
         End If
 
-        ' SSD
         If rbSSD256.Checked Then
             picSSD.Image = My.Resources.ssd256
         Else
             picSSD.Image = My.Resources.ssd512
         End If
 
-        ' Case
         If rbCaseDesktop.Checked Then
             picCase.Image = My.Resources.Desktop
         ElseIf rbCaseTower.Checked Then
@@ -133,7 +120,6 @@ Public Class Form2
             picCase.Image = My.Resources.Game
         End If
 
-        ' RAM
         If rbRAM4GB.Checked Then
             picRAM.Image = My.Resources.Ram4
         ElseIf rbRAM8GB.Checked Then
@@ -142,8 +128,6 @@ Public Class Form2
             picRAM.Image = My.Resources.Ram16
         End If
     End Sub
-
-    ' ── Radio button event handlers ────────────────────────────────────────────
 
     Private Sub rbMoboAMD_CheckedChanged(sender As Object, e As EventArgs) Handles rbMoboAMD.CheckedChanged
         UpdateAllPrices()
@@ -209,8 +193,6 @@ Public Class Form2
         UpdateAllPrices()
     End Sub
 
-    ' ── Continue button ────────────────────────────────────────────────────────
-
     Private Sub btnContinue_Click(sender As Object, e As EventArgs) Handles btnContinue.Click
         Dim components As New List(Of (Name As String, Opt As String, Price As Integer)) From {
             ("Motherboard", If(rbMoboAMD.Checked, "AMD", "Intel"), GetMoboPrice()),
@@ -221,7 +203,6 @@ Public Class Form2
             ("Random Access Memory", If(rbRAM4GB.Checked, "4 GB", If(rbRAM8GB.Checked, "8 GB", "16 GB")), GetRAMPrice())
         }
 
-        ' Initialize and show Form3
         Dim invoice As New Form3(_username, components)
         invoice.Show()
 
